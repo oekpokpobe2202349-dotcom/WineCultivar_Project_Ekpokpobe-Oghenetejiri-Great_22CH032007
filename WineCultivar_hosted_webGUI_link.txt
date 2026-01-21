@@ -1,0 +1,6 @@
+Name: Ekpokpobe Oghenetejiri Great
+Matric Number: 22CH032007
+Machine Learning Algorithm Used: Random Forest Classifier
+Model persistence method used: Joblib
+Live URL of the hosted application: [Pending Render Deployment]
+GitHub repository link: https://github.com/oekpokpobe2202349-dotcom/WineCultivar_Project_Ekpokpobe-Oghenetejiri-Great_22CH032007

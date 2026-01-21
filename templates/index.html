@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Cultivar Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Wine Cultivar Origin Prediction</h1>
+            <p>Enter chemical properties to predict the wine origin.</p>
+        </header>
+
+        <main>
+            {% if prediction %}
+            <div class="result-card">
+                <h2>Prediction Result</h2>
+                <div class="prediction-value">{{ prediction }}</div>
+                <a href="/" class="btn btn-secondary">Predict Again</a>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="alert error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/predict" method="POST" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="alcohol">Alcohol</label>
+                        <input type="number" step="0.01" id="alcohol" name="alcohol" required placeholder="e.g. 13.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="flavanoids">Flavanoids</label>
+                        <input type="number" step="0.01" id="flavanoids" name="flavanoids" required
+                            placeholder="e.g. 2.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="color_intensity">Color Intensity</label>
+                        <input type="number" step="0.01" id="color_intensity" name="color_intensity" required
+                            placeholder="e.g. 4.3">
+                    </div>
+                    <div class="form-group">
+                        <label for="hue">Hue</label>
+                        <input type="number" step="0.001" id="hue" name="hue" required placeholder="e.g. 1.05">
+                    </div>
+                    <div class="form-group">
+                        <label for="od280/od315_of_diluted_wines">OD280/OD315 of diluted wines</label>
+                        <input type="number" step="0.01" id="od280/od315_of_diluted_wines"
+                            name="od280/od315_of_diluted_wines" required placeholder="e.g. 3.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="proline">Proline</label>
+                        <input type="number" step="1" id="proline" name="proline" required placeholder="e.g. 1000">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Predict Cultivar</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>Wine Cultivar Origin Prediction System</p>
+        </footer>
+    </div>
+</body>
+
+</html>
